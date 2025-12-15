@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Splitter Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSV Splitter Tool</h1>
+            <p>Split your CSV files into equal parts and remove unwanted columns</p>
+        </header>
+
+        <main>
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <h2>1. Upload CSV File</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".csv" hidden>
+                    <div class="upload-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag and drop your CSV file here</p>
+                        <p class="upload-subtext">or</p>
+                        <button type="button" class="btn btn-primary" id="browseBtn">Browse Files</button>
+                    </div>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span class="file-name" id="fileName"></span>
+                    <button type="button" class="btn-remove" id="removeFile">×</button>
+                </div>
+            </section>
+
+            <!-- Feature 1: CSV Splitting -->
+            <section class="feature-section">
+                <h2>2. Split CSV (Optional)</h2>
+                <div class="feature-control">
+                    <label for="splitCount">Number of splits:</label>
+                    <input type="number" id="splitCount" min="2" value="2" disabled>
+                    <span class="help-text">Default: 2</span>
+                </div>
+            </section>
+
+            <!-- Feature 2: Column Removal -->
+            <section class="feature-section">
+                <h2>3. Remove Columns (Optional)</h2>
+                <div class="column-controls">
+                    <div class="column-actions">
+                        <button type="button" class="btn btn-secondary" id="selectAllColumns" disabled>Select All</button>
+                        <button type="button" class="btn btn-secondary" id="deselectAllColumns" disabled>Deselect All</button>
+                        <span class="column-count" id="columnCount"></span>
+                    </div>
+                    <div class="columns-list" id="columnsList"></div>
+                </div>
+            </section>
+
+            <!-- Output Options -->
+            <section class="feature-section">
+                <h2>4. Output Options</h2>
+                <div class="output-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="downloadOption" checked>
+                        <span>Download files</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="saveFolderOption">
+                        <span>Save to folder</span>
+                        <span class="help-text">(Chrome/Edge only)</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Action Button -->
+            <section class="action-section">
+                <button type="button" class="btn btn-primary btn-large" id="processBtn" disabled>Process CSV</button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Results</h2>
+                <div class="results-content" id="resultsContent"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
